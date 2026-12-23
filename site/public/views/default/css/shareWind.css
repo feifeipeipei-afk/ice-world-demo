@@ -1,0 +1,106 @@
+html,body {
+    margin: 0;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: url("../images/webapp/cursor_normal.png"), auto;
+    background: transparent;
+}
+html {
+    height: 95%;
+    width: 95%;
+}
+body {
+    padding: 10px 65px 0;
+}
+p {
+    margin: 0;
+}
+a {
+    text-decoration:none;
+    color:#fff;
+    cursor: url("../images/webapp/cursor_pointer.png"), auto;
+}
+input {
+    outline:none;
+    padding-left: 12px;
+    height: 36px;
+    width: 242px;
+    font-size: 16px;
+    line-height: 36px;
+    color: #888;
+    text-align:left;
+    background: #fff;
+    box-sizing: border-box;
+    border: 2px solid #2484d6;
+}
+.share-url {
+    position: relative;
+    padding: 20px 0 30px;
+}
+.share-url p {
+    width: 100%;
+    height: 46px;
+    font-size: 16px;
+    line-height: 46px;
+}
+.share-url input{
+    overflow: hidden;
+    text-overflow:ellipsis;
+    white-space: nowrap;
+}
+.share-url a {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    width: 80px;
+    height: 36px;
+    text-align: center;
+    line-height: 36px;
+    background: #2c83d2;
+}
+.share-jump {
+    width: 100%;
+    height: 180px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    justify-content: space-between;
+}
+.share-jump p {
+    padding-bottom: 30px;
+    width: 100%;
+    height: 26px;
+    font-size: 16px;
+    line-height: 26px;
+    text-align: center;
+}
+.wx-qrcode {
+    width: 160px;
+    height: 100%;
+}
+.wx-qrcode .qrcode {
+    margin-left: 30px;
+    width: 100px;
+    height: 100px;
+}
+.share-other {
+    width: 120px;
+    height: 100%;
+}
+.share-other div {
+    width: 100%;
+    height: 114px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.share-other a {
+    width: 46px;
+    height: 46px;
+}
+.share-other img {
+    width: 100%;
+    height: 100%;
+}

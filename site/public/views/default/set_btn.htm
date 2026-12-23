@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <!-- <link href="public/views/default/css/common.css" type="text/css" rel="stylesheet" />
+    <link href="public/views/default/css/level_tip.css" type="text/css" rel="stylesheet" /> -->
+    <style>
+        *{margin:0;padding:0;list-style:none;}
+        html{
+            width:100vw;
+            height:100vh;
+        }
+        .zz{
+            position: fixed;
+            top: 0px;
+            filter: alpha(opacity=70);
+            background-color: #000;
+            z-index: -99;
+            left: 0px;
+            opacity: 0.7;
+            -moz-opacity: 0.7;
+            width: 100vw;
+            height: 100vh;
+        }
+        .bg_k{
+            width:615px;
+            margin:200px auto 0;
+            position: relative;
+        }
+        .setting_main{
+            position: absolute;
+            top:150px;
+            left:100px;
+            color:#fff;
+        }
+        .setting_confirm{
+            position: absolute;
+            top:426px;
+            left:189px;
+        }
+        .setting_close{
+            position: absolute;
+            top:62px;
+            left:553px;
+        }
+        .choose_type{
+            overflow: hidden;
+        }
+        .choose_type>li{
+            padding: 5px;
+            font-size: 26px; 
+            float:left;
+            width: 160px;
+            font-family: SimHei ;
+            line-height: 41px;
+        }
+        .drop_list{
+            background: url('images/gamewebview/gameType_choose.png') no-repeat;
+            background-size: 160px 40px;
+            padding-left: 20px;
+            line-height: 40px;
+        }
+        .dropdown_list{
+            display: none;
+            position: absolute;
+            top: 44px;
+            left: 175px;
+            background: rgba(0, 53, 103,0.8);
+            width: 160px;
+        }
+        .dropdown_audio{
+            top:117px;
+        }
+        .dropdown_list>li{
+            padding-left:20px;
+            font-size: 20px;
+            height:36px;
+        }
+        .dropdown_list>li:hover{
+            background: rgba(37, 130, 204,0.8);
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="setting_wrap">
+            <div class="bg_k">
+                <img src="images/gamewebview/Popup.png" alt="">
+                <div class="setting_main">
+                        <ul class="choose_type">
+                            <li>编译语言</li>
+                            <li >
+                                <div class="drop_list drop_lan"></div>
+                                <ul class="dropdown_list dropdown_lan">
+                                    <li>Python</li>
+                                    <li>C++</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <ul class="choose_type" style="margin-top:20px;">
+                            <li>背景音乐</li>
+                            <li >
+                                <div class="drop_list drop_audio"></div>
+                                <ul class="dropdown_list dropdown_audio">
+                                    <li>开</li>
+                                    <li>关</li>
+                                </ul>
+                            </li>
+                        </ul>    
+                </div>
+                <div class="setting_confirm">
+                    <img src="images/gamewebview/confirm.png" alt="">
+                </div>
+                <div class="setting_close">
+                    <img src="images/gamewebview/Popup_close.png" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="zz"></div>
+    </div>
+    <script type="text/javascript" src="js/jquery-1.9.1.min.js"></script>
+    <script>
+        $(function(){
+            //默认状态
+            if(parent.localStorage.language=="c_cpp"){
+                $('.drop_lan').text("C++");
+            }else{
+                $('.drop_lan').text('Python');
+            }
+            if(parent.localStorage.music === "off"){
+                $('.drop_audio').text("关");
+                parent.AHA_VAR["AHA_FUNCTIONS"]["stop_music_func"]();
+            }else{
+                $('.drop_audio').text('开');
+            }
+            $('.choose_type').mouseleave(function(){
+                $('.dropdown_list').hide();
+            })
+            $('.drop_list').click(function(){
+                $(this).next().show();
+            })
+            
+            //语言选项设置
+            $('.dropdown_lan li').click(function(){
+                $('.dropdown_lan').hide();
+                var language_chose=$(this).text();
+                if(language_chose=="C++"){
+                    $('.drop_lan').text("C++");
+                }else if(language_chose=="Python"){
+                    $('.drop_lan').text('Python');
+                }
+            })
+            //声音选项设置
+            $('.dropdown_audio li').click(function(){
+                $('.dropdown_audio').hide();
+                var mus=$(this).text();
+                if(mus=="开"){
+                    $('.drop_audio').text("开");
+                }else {
+                    $('.drop_audio').text('关');
+                }
+            })
+            //关闭按钮
+            $('.setting_close').click(function(){
+                parent.AHA_VAR["AHA_FUNCTIONS"]["close_setting_func"]();
+            })
+            //确认按钮
+            $('.setting_confirm').click(function(){
+                //语言
+                if($('.drop_lan').text()=="C++"){
+                    parent.localStorage.language= "c_cpp";
+                    parent.language= "c_cpp";
+                }else{
+                    parent.localStorage.language= "python";
+                    parent.language= "python";
+                }
+                //音乐
+                if($('.drop_audio').text()=="开"){
+                    parent.localStorage.music="on";
+                    //继续播放声音
+                    //parent.AHA_VAR["soundToggle"].resumeMusic();
+                    parent.AHA_VAR["AHA_FUNCTIONS"]["resume_music_func"]();
+                }else{
+                    parent.localStorage.music="off";
+                    //暂停播放声音
+                    //parent.AHA_VAR["soundToggle"].pauseMusic();
+                    parent.AHA_VAR["AHA_FUNCTIONS"]["stop_music_func"]();
+                    
+
+                }
+                //关闭窗口
+                parent.AHA_VAR["AHA_FUNCTIONS"]["close_setting_func"]();
+            })
+        })
+    </script>
+</body>
+</html>

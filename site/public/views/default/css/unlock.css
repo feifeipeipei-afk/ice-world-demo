@@ -1,0 +1,110 @@
+html,body {
+    background: transparent;
+    height: 95%;
+    width: 100%;
+    overflow-x: hidden;
+    cursor: url("../images/webapp/cursor_normal.png"), auto;
+}
+.unlock-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    font-size: 16px;
+    color: #fff;
+}
+.content-01 {
+    margin-top: 40px;
+    margin-bottom: 18px;
+}
+.content-02 {
+    margin-bottom: 12px;
+}
+.feedback {
+    font-size: 14px;
+    margin: 0 10px;
+    color: #00fbff;
+}
+.content-03 {
+    margin-bottom: 38px;
+}
+.content-04-wrap {
+    display: flex;
+}
+.content-05-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+}
+.content-05-01 {
+    margin-bottom: 5px;
+}
+.qrcode {
+    display: inline-block;
+    height:120px;
+    width:120px;
+    background: url("../images/webapp/qrcode_unlock_perfect_code.png") no-repeat;
+    margin-right: 20px;
+}
+/* 密钥输入框 */
+.input-token{
+    color: #fff;
+    border: 2px solid #2484d6;
+    background: #003a51 url("../images/webapp/passwd_lock.png") no-repeat left 5px center;
+    height: 32px;
+    width: 215px;
+    padding-left: 26px;
+    text-align:center;
+}
+/* 解锁按钮 */
+.submit-btn{
+    border: 2px solid #2484d6;
+    background: #2484d6;
+    text-align:center;
+    height: 38px;
+    width: 244px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.perfect-code-wrap {
+    font-size: 16px;
+    color: #fff;
+    display: none;
+    width: 100%;
+    height: 315px;
+    position: relative;
+    overflow: hidden;
+}
+.textarea-perfect-code {
+    margin-top: 16px;
+    margin-left: 26px;
+    color: #fff;
+    outline:none;
+    border: none;
+    resize : none;
+    background: transparent;
+    height: 299px;
+    overflow-y: scroll;
+    width: 105%;
+    outline:none;
+    font-size: 16px;
+    cursor: url("../images/webapp/cursor_normal.png"), auto;
+}
+
+.color-yellow{
+    color: #f4ff00;
+}
+
+.perfect-code-scroll-tip{
+    font-size: 20px;
+    width: 37px;
+    line-height: 24px;
+    position: absolute;
+    bottom: 0px;
+    right: 50px;
+    /* color: rgba(37, 130, 214, 255); */
+    display: none;
+}

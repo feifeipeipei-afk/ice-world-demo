@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link href="public/views/default/css/common.css" type="text/css" rel="stylesheet" />
+    <link href="public/views/default/css/unlock.css" type="text/css" rel="stylesheet" />
+<style>
+body{background:#092440!important;color:#dff8ff!important}
+#level-tip-container,.level-tip-content{color:#dff8ff!important}
+.level-tip-content p,.level-tip-content div{color:#c4e8f4!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="unlock" hidden="hidden">
+        <div class="unlock-wrap">
+            <div class="content-01">输入密钥解锁完美通关代码</div>
+            <div class="content-02"><span style="visibility:hidden;" class="feedback"></span><input class="input-token" id="passwd"/><span class="feedback"></span></div>
+            <div class="content-03"><input class="submit-btn" type="button" value="解锁" id="submit_btn"/></div>
+            <div class="content-04-wrap">
+                <div class="qrcode"></div>
+                <div class="content-05-wrap">
+                    <div class="content-05-01">微信扫描二维码关注啊哈编程公众号</div>
+                    <div>点击菜单&nbsp;&nbsp;<span class="color-yellow">“编程星球-答案密钥”</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="perfect-code-wrap">
+        <div class="textarea-perfect-code" style="white-space:pre-wrap;"> </div>
+        <div class="perfect-code-scroll-tip">
+            <!-- 滚动查看更多 -->
+            <img src="public/views/default/images/webapp/tishi.gif" alt="">
+        </div>
+    </div>
+</div>
+    <script src="public/views/default/js/play/tool_func.js" type="text/javascript"></script>
+    <script src="public/views/default/js/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script>
+        // 显示完美通关代码页面
+        function showPerfectCode(code) {
+            $(".unlock").hide();
+            $(".textarea-perfect-code").text(code);
+            $(".perfect-code-wrap").show();
+            setTimeout(function(){
+                // 文本框 行数
+                var newline = $(".textarea-perfect-code").text().split('\n').length;
+                // 不下翻的情况下最多显示 14 行
+                if(newline > 14){
+                    $(".perfect-code-scroll-tip").show();
+                } else {
+                    $(".perfect-code-scroll-tip").hide();
+                }
+            },100)
+        }
+        // 显示解锁页面
+        function showUnlockWarp() {
+            $(".unlock").show();
+        }
+        function setFeedBack(text) {
+            $(".feedback").text(text);
+        }
+
+        $(function() {
+            var lv_number = '7';
+            var language=localStorage.language;
+            var perfect_code ;
+            if(language=="c_cpp"){
+                perfect_code= sessionStorage.getItem('level' + lv_number + 'cpp_perfect_code');
+            }else{
+                perfect_code= sessionStorage.getItem('level' + lv_number + 'python_perfect_code');
+            }
+            if (perfect_code != null) {
+                showPerfectCode(perfect_code);
+            } else {
+                showUnlockWarp();
+            }
+            $("#passwd").on('click', function(){
+                setFeedBack('');
+            })
+            $("#submit_btn").on('click', function(){
+                $.post(
+                    "/api/wx/get_perfectcode_v2",
+                    {
+                        share_code: $("#passwd").val(),
+                        // 一下变量是通过PHP 赋值
+                        level: '7',
+                        source: 1
+                    },
+                    function(res, status){
+                        if (status === 'success') {
+                            if (res.status === 1) {
+                                if(language=="c_cpp"){
+                                    showPerfectCode(res.data.code.cpp);
+                                    sessionStorage.setItem('level' + lv_number + 'cpp_perfect_code', res.data.code.cpp);
+                                }else{
+                                    showPerfectCode(res.data.code.py);
+                                    sessionStorage.setItem('level' + lv_number + 'python_perfect_code', res.data.code.py);
+                                }
+                                
+                            } else {
+                                setFeedBack(res.message);
+                            }
+                        }
+                    }
+                );
+            })
+        });
+    </script>
+</body>
+</html>

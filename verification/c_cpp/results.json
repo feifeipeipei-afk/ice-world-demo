@@ -1,0 +1,150 @@
+[
+  {
+    "level": 1,
+    "language": "c_cpp",
+    "checked_at": "2026-12-23 00:18:38",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 6,
+    "canvas_color_samples": 10065,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 3,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": false
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "execution_result": "failed",
+    "tip_text": "注意:c++语言要写在main函数内如下。\n\n目标：移动到通关点。\n关卡提示：地上好像有些资料过去看看吧。\n\n写好代码，然后点击运行吧。\n",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  }
+]

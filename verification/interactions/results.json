@@ -1,0 +1,13 @@
+{
+  "language_buttons_visible": true,
+  "python_to_cpp": true,
+  "cpp_to_python": true,
+  "countdown_text": "通关成功，3 秒后自动进入第 3 关",
+  "auto_next_2_to_3": true,
+  "stay_cancels_auto_next": true,
+  "immediate_next_4_to_5": true,
+  "level_12_returns_to_map": true,
+  "back_button_returns_to_map": true,
+  "page_errors": [],
+  "passed": true
+}

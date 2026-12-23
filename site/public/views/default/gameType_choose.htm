@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <!-- <link href="public/views/default/css/common.css" type="text/css" rel="stylesheet" />
+    <link href="public/views/default/css/level_tip.css" type="text/css" rel="stylesheet" /> -->
+    <style>
+        html,body{
+            margin:0;
+            background: transparent;
+        }
+        div{
+            color:#fff;
+        }
+        ul,li{ padding:0;margin:0;list-style:none}
+        .choose_type>li{
+            padding: 5px;
+            font-size: 26px; 
+            float:left;
+            width: 160px;
+            font-family: SimHei ;
+            line-height: 41px;
+        }
+        .choose_type>li:first-child{
+            width: 130px;
+        }
+        .drop_list{
+            background: url('images/gamewebview/gameType_choose.png') no-repeat;
+            background-size: 160px 40px;
+            padding-left: 20px;
+            line-height: 40px;
+        }
+        .dropdown_list{
+            display: none;
+            position: absolute;
+            top: 44px;
+            left: 145px;
+            background: rgba(0, 53, 103,0.8);
+            width: 160px;
+        }
+        .dropdown_list>li{
+            padding-left:20px;
+            font-size: 20px;
+            height:36px;
+        }
+        .dropdown_list>li:hover{
+            background: rgba(37, 130, 204,0.8);
+        }
+    </style>
+</head>
+<body>
+    <div >
+        <div>
+            <ul class="choose_type">
+                <li>编译语言</li>
+                <li >
+                    <div class="drop_list"></div>
+                    <ul class="dropdown_list">
+                        <li>Python</li>
+                        <li>C++</li>
+                    </ul>
+                </li>
+            </ul>    
+        </div>
+    </div>
+    <script type="text/javascript" src="js/jquery-1.9.1.min.js"></script>
+    <script>
+        $(function(){
+            if(parent.language=="c_cpp"){
+                $('.drop_list').text("C++");
+            }else{
+                $('.drop_list').text('Python')
+            }
+            
+            $('.choose_type').mouseleave(function(){
+                $('.dropdown_list').hide();
+            })
+            $('.drop_list').click(function(){
+                $('.dropdown_list').show();
+            })
+            $('.dropdown_list li').click(function(){
+                $('.dropdown_list').hide();
+                var language_chose=$(this).text();
+                if(language_chose=="C++"){
+                    //alert("C++");
+                    //parent.language="c_cpp";
+                    parent.localStorage.language= "c_cpp";
+                    //TODO 判断登录存入服务器对应账号数据
+
+                    //刷新重载
+                    parent.location.reload();
+
+                }else if(language_chose=="Python"){
+                    //alert("Python");
+                    //parent.language="python";
+                    parent.localStorage.language= "python";
+                    //TODO 判断登录存入服务器对应账号数据
+
+                    //刷新重载
+                    parent.location.reload();
+                }
+            })
+        })
+        
+    </script>
+</body>
+</html>

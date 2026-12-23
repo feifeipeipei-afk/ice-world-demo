@@ -1,0 +1,29 @@
+{
+  "checked": 2,
+  "passed": 2,
+  "results": [
+    {
+      "language": "python",
+      "editor_code": "forward()\r\nforward()\r\nforward()\r\n",
+      "run_clicked": true,
+      "story_confirmed": true,
+      "real_victory": true,
+      "auto_panel": false,
+      "auto_next_url": "http://127.0.0.1:8765/lv-2.html?v=ice-20261223-2",
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "language": "c_cpp",
+      "editor_code": "#include <bits/stdc++.h>\nint main() \n{\n\tforward(1);\n\tforward(1);\n\tforward(1);\n\t\n\treturn 0;\n}\n",
+      "run_clicked": true,
+      "story_confirmed": true,
+      "real_victory": true,
+      "auto_panel": false,
+      "auto_next_url": "http://127.0.0.1:8765/lv-2.html?v=ice-20261223-2",
+      "page_errors": [],
+      "passed": true
+    }
+  ],
+  "scope": "仅使用原运行按钮、原前进按钮、原剧情确认；真实到达胜利面板后检查自动下一关。"
+}

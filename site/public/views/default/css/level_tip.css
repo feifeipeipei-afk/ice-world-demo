@@ -1,0 +1,42 @@
+html,body{
+    background: transparent;
+    height: 95%;
+    width: 100%;
+    overflow-x: hidden;
+    cursor: url("../images/webapp/cursor_normal.png"), auto
+}
+body{
+    
+}
+#level-tip-container{
+    color: #fff;
+    font-size: 23px;
+    line-height: 32px;
+    font-family: "黑体";
+    width: 105%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.level-tip-content{
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding-right: 60px;
+}
+.level-tip-scroll-tip{
+    font-size: 20px;
+    width: 37px;
+    line-height: 24px;
+    position: absolute;
+    bottom: 0px;
+    right: 50px;
+    /* color: rgba(37, 130, 214, 255); */
+    display: none;
+}
+.bgcolor-light{
+    background: rgba(0, 255, 255, 255)
+}
+.color-yellow{
+    color: #ff0;
+}

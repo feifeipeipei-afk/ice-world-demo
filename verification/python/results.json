@@ -1,0 +1,1767 @@
+[
+  {
+    "level": 1,
+    "language": "python",
+    "checked_at": "2026-12-23 07:43:00",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 6,
+    "canvas_color_samples": 10075,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 3,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": false
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "execution_result": "failed",
+    "tip_text": "目标：移动到通关点。\n关卡提示：地上好像有些资料过去看看吧。\n\n写好代码，然后点击运行吧。\n",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 2,
+    "language": "python",
+    "checked_at": "2026-12-23 07:43:21",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 6,
+    "canvas_color_samples": 8882,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": "guide",
+        "DV": true,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点。\n关卡提示：捡到IC卡，注意转向面向。\n\n",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 3,
+    "language": "python",
+    "checked_at": "2026-12-23 07:43:31",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 6,
+    "canvas_color_samples": 9113,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": "guide",
+        "DV": true,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点。\n关卡提示：离开房间，注意转向面向。\n",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 4,
+    "language": "python",
+    "checked_at": "2026-12-23 07:43:41",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 8,
+    "canvas_color_samples": 10445,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点。\n关卡提示：离开房间，多次转向注意面向，改动数据可以节省指令。\n\n在括号内填入数字可以多次执行。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 5,
+    "language": "python",
+    "checked_at": "2026-12-23 07:43:59",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 5,
+    "canvas_color_samples": 8990,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": "guide",
+        "DV": true,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点。\n关卡提示：利用数据改动可以简化指令。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 6,
+    "language": "python",
+    "checked_at": "2026-12-23 07:44:11",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 5,
+    "canvas_color_samples": 10228,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": "guide",
+        "DV": true,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：收集数据碎片，然后从出口离开房间。\n关卡提示：顺序执行是程序的基本规律，利用这个规律把复杂问题分解为简单步骤：\n首先移动到第一个碎片，然后移动到第二个碎片，接着移动到第三个碎片，最后离开房间\n\n",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 7,
+    "language": "python",
+    "checked_at": "2026-12-23 07:44:22",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 7,
+    "canvas_color_samples": 9794,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": "guide",
+        "DV": true,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：打开安全门，进入实验室内部\n关卡提示：移动到安全门前，利用toggle()功能打开门\n\n注意要面向开关。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 8,
+    "language": "python",
+    "checked_at": "2026-12-23 07:44:33",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 13,
+    "canvas_color_samples": 8311,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：打开安全门，进入实验室核心区域。\n关卡提示：观察规律，利用循环。\n\n注意循环内的缩进层级。\n\n",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 9,
+    "language": "python",
+    "checked_at": "2026-12-23 07:44:46",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 6,
+    "canvas_color_samples": 6801,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 0,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点。\n关卡提示：观察规律，将顺序结构代码修改为循环结构\nfor i in range(3): #循环条件，重复3次\n    forward() #循环体，每次重复的内容\n    right()\n注意缩进层级，循环内的代码要有缩进\n\n以此节点来写循环的动作。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 10,
+    "language": "python",
+    "checked_at": "2026-12-23 07:44:57",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 14,
+    "canvas_color_samples": 7828,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 1,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点。\n关卡提示：观察规律，找到关卡中重复的部分，使用循环来缩减代码。\n\n以此为节点建立循环动作。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 11,
+    "language": "python",
+    "checked_at": "2026-12-23 07:45:11",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 5,
+    "canvas_color_samples": 8505,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": null,
+        "DV": false,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 1,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：移动到通关点，触发开关\n关卡提示：观察规律找到关卡中重复的部分，使用循环来缩减代码。\n以此为节点建立循环动作。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  },
+  {
+    "level": 12,
+    "language": "python",
+    "checked_at": "2026-12-23 07:45:23",
+    "html_status": 200,
+    "run_button_ready": true,
+    "grid_rows": 7,
+    "canvas_color_samples": 9842,
+    "editor_roundtrip": true,
+    "overlay_events": [
+      {
+        "vf": "guide",
+        "DV": true,
+        "run": 1
+      }
+    ],
+    "run_button_ready_after_edit": true,
+    "run_debug": {
+      "status": 0,
+      "sequence": 1,
+      "disabled": true,
+      "buttonClass": "",
+      "modal": "failed",
+      "dialog": true
+    },
+    "modal_nodes": [
+      {
+        "depth": 0,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 1,
+        "name": "",
+        "rect": {
+          "x": -47.388888888888914,
+          "y": 0,
+          "width": 947.7777777777778,
+          "height": 710.8333333333334
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 638,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 422,
+          "y": -410,
+          "width": 840,
+          "height": 750
+        }
+      },
+      {
+        "depth": 2,
+        "name": "",
+        "rect": {
+          "x": 380,
+          "y": 256,
+          "width": 853,
+          "height": 767.7
+        }
+      },
+      {
+        "depth": 3,
+        "name": "",
+        "rect": {
+          "x": -74,
+          "y": -33.5,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 67
+        }
+      },
+      {
+        "depth": 4,
+        "name": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 144,
+          "height": 63
+        }
+      }
+    ],
+    "button_debug": null,
+    "execution_invoked": true,
+    "tip_text": "目标：终极挑战！解锁三个开关，救出英菲妮特\n关卡提示：观察规律，找到关卡中重复的部分，使用toggle()来解锁三个开关。\n\n以此为节点建立循环动作。",
+    "tip_usable": true,
+    "tip_images_loaded": true,
+    "page_errors": [],
+    "console_errors": [],
+    "http_errors": [],
+    "technical_pass": true
+  }
+]

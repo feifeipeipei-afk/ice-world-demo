@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link href="public/views/default/css/common.css" type="text/css" rel="stylesheet" />
+    <link href="public/views/default/css/shareWind.css" type="text/css" rel="stylesheet" />
+<style>
+body{background:#092440!important;color:#dff8ff!important}
+#level-tip-container,.level-tip-content{color:#dff8ff!important}
+.level-tip-content p,.level-tip-content div{color:#c4e8f4!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="share-url">
+        <p>分享链接</p>
+        <input class="input-text" type="text" value="">
+        <a class="a-copy" href="javascript:;">复制</a>
+    </div>
+    <div class="share-jump">
+        <div class="wx-qrcode">
+            <p>扫描二维码分享到微信</p>
+            <div class="qrcode"></div>
+            <!--<img src="public/views/default/images/webapp/qrcode_unlock_perfect_code.png">-->
+        </div>
+        <div class="share-other">
+            <p>点击分享到平台</p>
+            <div>
+                <!--<a class="share-qq" href="javascript:;"><img src="public/views/default/images/webapp/icon-qq.png"></a>-->
+                <a class="share-wb" href="javascript:;"><img src="public/views/default/images/webapp/icon-wb.png"></a>
+                <a class="share-kj" href="javascript:;"><img src="public/views/default/images/webapp/icon-kj.png"></a>
+                <!--<a class="share-tb" href="javascript:;"><img src="public/views/default/images/webapp/icon-tb.png"></a>-->
+            </div>
+        </div>
+    </div>
+</div>
+<script src="public/views/default/js/play/tool_func.js" type="text/javascript"></script>
+<script src="public/views/default/js/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="public/views/default/js/qrcode.js" type="text/javascript"></script>
+<script>
+    $(function() {
+        if(parent.aha_app != 8){
+            var aha_lv_uniqueid = parent.GLOBAL['uniqueId'];
+            var str1 = "https://www.codeaha.com/solutions/"+aha_lv_uniqueid+".html";
+            var str3 = "";
+            jQuery.ajax({
+                type: 'post',
+                url: 'https://www.codeaha.com/api/game/get_submit',
+                async: false,
+                data: {
+                    "uniqueid": aha_lv_uniqueid
+                },
+                success: function (res, textStatus, request) {
+                    var aha_lv_id = res["data"]['level_num'];
+                    var aha_share_count = res['data']['row_count'];
+                    console.log(aha_lv_id);
+                    console.log(aha_share_count);
+                    str3 = "我在啊哈编程星球玩游戏学编程。只用了"+aha_share_count+"行代码就通关了第"+aha_lv_id.substring(11)+"关！";
+                }
+            });
+        }else{
+            var str1 = parent.window.location.href;
+            var str3 = parent.window.document.title;
+        };
+        jQuery(".input-text").val(str1);
+        var str2 = str1.replace(/aha-/g,'mob-');
+
+        var create_ewm = function () {
+            var qrcode = new QRCode(document.querySelector(".qrcode"), {
+                width: 100,
+                height: 100
+            });
+            var data = str2;
+            qrcode.makeCode(data);
+        }();
+
+        jQuery('.a-copy').click(function () {
+            //获取input对象
+            var obj = jQuery(".input-text");
+            //选择当前对象
+            obj.select();
+            try{
+                //进行复制到剪切板
+                if(document.execCommand("Copy","false",null)){
+                    //如果复制成功
+                    console.log("复制成功！");
+                }else{
+                    //如果复制失败
+                    console.log("复制失败！");
+                    document.execCommand('copy');
+                }
+            }catch(err){
+                //如果报错
+                console.log("复制错误！")
+            }
+        });
+        // $(".a-copy").on("click",function(){
+        //     //获取input对象
+        //     var obj = $(".input-text");
+        //     //选择当前对象
+        //     obj.select();
+        //     try{
+        //         //进行复制到剪切板
+        //         if(document.execCommand("Copy","false",null)){
+        //             //如果复制成功
+        //             console.log("复制成功！");
+        //         }else{
+        //             //如果复制失败
+        //             console.log("复制失败！");
+        //         }
+        //     }catch(err){
+        //         //如果报错
+        //         console.log("复制错误！")
+        //     }
+        // });
+        jQuery(".share-kj").on("click",function(){
+            var p = {
+                url: "https://www.codeaha.com/play",
+                showcount: '1',
+                /*是否显示分享总数,显示：'1'，不显示：'0' */
+                desc: '',
+                /*默认分享理由(可选)*/
+                summary: '',
+                /*分享摘要(可选)*/
+                title: '',
+                /*分享标题(可选)*/
+                site: '',
+                /*分享来源 如：腾讯网(可选)*/
+                searchPic: 1,
+                pics: "https://www.codeaha.com/_nuxt/img/qrcode_aha_wx.c7503cf.jpg",
+                /*分享图片的路径(可选)*/
+                style: '203',
+                width: 98,
+                height: 22
+            };
+            p.desc = str3 + "你能写出更短的代码么？";
+            var s = [];
+            for (var i in p) {
+                s.push(i + '=' + encodeURIComponent(p[i] || ''));
+            }
+            var url = ['http://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?', s.join('&')].join('');
+            window.open(url);
+        });
+
+        jQuery(".share-wb").on("click",function(){
+            var url = 'http://v.t.sina.com.cn/share/share.php?title='+str3+'你能写出更短的代码么？&url=https://www.codeaha.com/play&pic=https://www.codeaha.com/_nuxt/img/qrcode_aha_wx.c7503cf.jpg';
+            window.open(url);
+        });
+    });
+</script>
+</body>
+</html>

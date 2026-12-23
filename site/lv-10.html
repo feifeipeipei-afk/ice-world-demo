@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>第10关 · 冰雪世界编程探险</title>
+    <meta name="keywords" content="啊哈编程星球,啊哈星球,编程星球,啊哈编程,啊哈磊"/>
+    <meta name="description" content="冰雪世界主题的第一个星球编程闯关演示"/>
+        <meta name="full-screen" content="yes">
+    <meta name="x5-fullscreen" content="true">
+        <link rel="icon" type="image/x-icon" href="public/views/default/images/icon.ico">
+    <link rel="stylesheet" href="public/views/default/font/iconfont.css">
+    <link href="public/views/default/css/bootstrap.min.css" type="text/css" rel="stylesheet" media="screen"/>
+    <link href="public/views/default/css/bootstrap-theme.min.css" type="text/css" rel="stylesheet" media="screen"/>
+    <link href="public/views/default/css/common.css" type="text/css" rel="stylesheet"/>
+    <script src="public/views/default/js/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="public/views/default/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="public/views/default/js/config.js?v=ice-20261223-3" type="text/javascript"></script>
+    <script src="public/views/default/js/play/tool_func.js" type="text/javascript"></script>
+    <script src="public/views/default/js/app.js" type="text/javascript"></script>
+    
+    <script type="text/javascript">
+        var aha_lv_id = "lab_depot_010";
+        var aha_lv_debug = "";
+        var aha_lang = "zh_CN";
+        var aha_app = "2";
+        var aha_develop = "";
+        var aha_share_seq = "";
+        var aha_share_count = 0;
+        var aha_lv_uniqueid = "";
+        var aha_share_random = "";
+        var user_id = "";
+        if (aha_lv_uniqueid) {
+            jQuery.ajax({
+                type: 'post',
+                url: AhaHostUrl+'/api/game/get_user_id_unique',
+                async: false,
+                // timeout: 5000,
+                data: {
+                    "uniqueid": aha_lv_uniqueid
+                },
+                success: function (res, textStatus, request) {
+                    if (res["status"] == 1 && res["data"]) {
+                        user_id = res["data"]["user_id"];
+                    }
+                }
+            });
+            jQuery.ajax({
+                type: 'post',
+                url: AhaHostUrl+'/api/game/get_submit',
+                async: false,
+                timeout: 5000,
+                data: {
+                    "uniqueid": aha_lv_uniqueid
+                },
+                success: function (res, textStatus, request) {
+                    if (res["status"] == 1 && res["data"]) {
+                        if(!(res["data"]['level_num'])&&(aha_app == 6||aha_app == 7) ){
+                            return
+                        }else{
+                            aha_lv_id = res["data"]['level_num'];
+                            aha_share_seq = res["data"]['sequence'];
+                            aha_share_count = res['data']['row_count'];
+                            aha_share_status = res['data']['status'];
+                            aha_share_random = res['data']['random_data'];
+                            if(aha_app == 8){
+                                document.title = "我在啊哈编程星球玩游戏学编程。只用了"+aha_share_count+"行代码就通关了第"+aha_lv_id.substring(11)+"关！"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        if(aha_app == 7){
+            // if(window.location.href.split("userid=")[1]){
+            //     user_id = window.location.href.split("userid=")[1];
+            // }
+
+            var hrefArr = window.location.href.split("&");
+            for(var i = 0;i<hrefArr.length;i++){
+                if(hrefArr[i].split("=")[0] == "userid"){
+                    user_id = hrefArr[i].split("=")[1];
+                }else if(hrefArr[i].split("=")[0] == "lesson_id"){
+                    var lesson_id = hrefArr[i].split("=")[1];
+                }else if(hrefArr[i].split("=")[0] == "type"){
+                    var type = hrefArr[i].split("=")[1];
+                }
+            }
+            if(!user_id){
+                if(!localStorage.getItem("aha_token")){
+                    var level = "";
+                    if(aha_lv_id.indexOf("00") == -1){
+                        level = aha_lv_id.split("_0")[1];
+                    }else{
+                        level = aha_lv_id.split("_00")[1];
+                    }
+                    window.location.href="https://www.ahacode.com/?redirectUrl=https%3a%2f%2fwww.ahacode.com%2fplay%2flv-"+level+".html%3fhome%3dplay%26aha_php%3d7%26lesson_id%3d"+lesson_id+"%26type%3d"+type+"&from=login";
+                }  
+                user_id = JSON.parse(JSON.parse(localStorage.getItem("aha_userInfo")).content).id;
+            }  
+            // user_id = JSON.parse(JSON.parse(localStorage.getItem("aha_userInfo")).content).id;
+            jQuery.ajax({
+                    type: 'post',
+                    url: AhaHostUrl+'/api/game/get_submit',
+                    async: false,
+                    timeout: 5000,
+                    data: {
+                        "uniqueid": aha_lv_uniqueid,
+                        "user_id": user_id,
+                        "aha_php": aha_app,
+                        "level_num": aha_lv_id,
+                        "lesson_id": lesson_id,
+                        "type": type
+                    },
+                    success: function (res, textStatus, request) {
+                        if (res["status"] == 1 && res["data"]) {
+                            if(!(res["data"]['level_num'])){
+                                return
+                            }else{
+                                aha_lv_id = res["data"]['level_num'];
+                                aha_share_seq = res["data"]['sequence'];
+                                aha_share_count = res['data']['row_count'];
+                                aha_share_status = res['data']['status'];
+                                aha_share_random = res['data']['random_data'];
+                                // if(aha_app == 8){
+                                //     document.title = "我在啊哈编程星球玩游戏学编程。只用了"+aha_share_count+"行代码就通关了第"+aha_lv_id.substring(11)+"关！"
+                                // }
+                            }
+                        }
+                    }
+                });
+        }
+        aha_share_status = 0;
+    </script>
+    <!--<script src="public/views/default/js/language/zh_CN.js" type="text/javascript"></script>-->
+    <script>
+(function () {
+    try {
+        var current = parseInt(aha_lv_id.substring(10), 10);
+        var saved = JSON.parse(localStorage.getItem("local_game_info") || "null");
+        if (!saved || !saved.game_info || !Array.isArray(saved.chapter_labdepot)) {
+            saved = {
+                game_info: {},
+                chapter_labdepot: [1,0,0,0,0,0,0,0,0,0,0,0],
+                chapter_space: Array(12).fill(0), chapter_street: Array(12).fill(0),
+                chapter_training: Array(12).fill(0), chapter_bridge: Array(12).fill(0),
+                chapter_road: Array(13).fill(0), chapter_factory: Array(13).fill(0)
+            };
+        }
+        while (saved.chapter_labdepot.length < 12) saved.chapter_labdepot.push(0);
+        saved.chapter_labdepot[0] = saved.chapter_labdepot[0] || 1;
+        saved.game_info.now_level = current;
+        saved.game_info.open_level = 12;
+        localStorage.setItem("local_game_info", JSON.stringify(saved));
+    } catch (_) {}
+}());
+</script>
+    <script src="ice-theme.js?v=ice-20261223-3" defer></script>
+</head>
+<body>
+
+<link href="public/views/default/css/play_app.css" type="text/css" rel="stylesheet" />
+<link href="ice-theme.css?v=ice-20261223-3" type="text/css" rel="stylesheet" />
+<link href="public/views/default/js/ahatoast/aha-toast.css" type="text/css" rel="stylesheet" />
+<link href="public/views/default/js/plugins/tips/mTips.css" type="text/css" rel="stylesheet" />
+<script src="public/views/default/js/src-min-noconflict/ace.js" type="text/javascript"></script>
+<script src="public/views/default/js/src-min-noconflict/ext-language_tools.js" type="text/javascript"></script>
+<script src="public/views/default/js/ahatoast/jquery.ahaToast.js" type="text/javascript"></script>
+<script src="public/views/default/js/play/web_func.js?v=ice-20261223-3" type="text/javascript"></script>
+<!--<script src="public/views/default/js/play/level_default_config.js" type="text/javascript"></script>-->
+<!--<script src="public/views/default/js/play/level_lab_depot_010_config.js" type="text/javascript"></script>-->
+<div id="level-view">
+    <div class="game-container">
+        <div class="level-content">
+            <div id="game-area">
+                <div class="game-empty-area"></div>
+                <div id="canvas-wrapper">
+                    <canvas id="gameCanvas"></canvas>
+                    <div id="goals-view">
+
+                    </div>
+                </div>
+                <div id="playback-view">
+
+                </div>
+                <div id="hero-view">
+
+                </div>
+            </div>
+            <div id="level-app-webview">
+                <div id="level-controls">
+                    <div class="level-controls-top">
+                        <button class="level-controls-top-btn" disabled="true"></button>
+                    </div>
+                    <div class="level-controls-body">
+                        <div class="level-controls-before unvisible"></div>
+                        <div class="level-controls-group">
+                            <div class="level-controls-item">
+                                <button class="spell-palette-entry-view spell-function-move" data-mtpis='forward()'
+                                        data-mtpis-style='info'>
+                                    <span>forward()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-turn-left"
+                                        data-mtpis='left()' data-mtpis-style='info'>
+                                    <span>left()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-turn-right"
+                                        data-mtpis='right()' data-mtpis-style='info'>
+                                    <span>right()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-loop-for" data-mtpis='for循环'
+                                        data-mtpis-style='info'>
+                                    <span>for</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-if" data-mtpis='if()'
+                                        data-mtpis-style='info'>
+
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-get" data-mtpis='get()'
+                                        data-mtpis-style='info'>
+                                    <span>get()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-say" data-mtpis='say()'
+                                        data-mtpis-style='info'>
+                                    <span>say()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-toggle" data-mtpis='toggle()'
+                                        data-mtpis-style='info'>
+                                    <span>toggle()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-build" data-mtpis='build()'
+                                        data-mtpis-style='info'>
+                                    <span>build()</span>
+                                </button>
+                            </div>
+
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-isLightOn"
+                                        data-mtpis='lighted()' data-mtpis-style='info'>
+                                    <span>lighted()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-hasBlocked"
+                                        data-mtpis='blocked()' data-mtpis-style='info'>
+                                    <span>blocked()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-push" data-mtpis='push()'
+                                        data-mtpis-style='info'>
+                                    <span>push()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-pickUp" data-mtpis='collect()'
+                                        data-mtpis-style='info'>
+                                    <span>collect()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-fire" data-mtpis='fire()'
+                                        data-mtpis-style='info'>
+                                    <span>fire()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-hit" data-mtpis='hit()'
+                                        data-mtpis-style='info'>
+                                    <span>hit()</span>
+                                </button>
+                            </div>
+                            <div class="level-controls-item hidden">
+                                <button class="spell-palette-entry-view spell-function-isBroken" data-mtpis='broken()'
+                                        data-mtpis-style='info'>
+                                    <span>broken()</span>
+                                </button>
+                            </div>
+
+                        </div>
+                        <div class="level-controls-next unvisible"></div>
+                    </div>
+                    <div class="level-controls-bottom">
+                        <button id="run_button" disabled="true" style="display: block;"></button>
+                    </div>
+                </div>
+                <div id="code-area">
+                    <div id="tome-view" class="shown">
+                        <div id="spell-view">
+                            <div id="ace-editor" class="ace ace_editor ace-tm playback-ended"></div>
+                            <div class="spell-toolbar-view">
+
+                            </div>
+                        </div>
+                    </div>
+                    <audio class="audio-action-button" src="public/views/default/audio/click.mp3"></audio>
+                    <div class="error-tip-box">
+                        <img class="close" src="public/views/default/images/webapp/close.png" alt="">
+                        <div>
+                            <span style="white-space:pre-wrap;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="level-app-guide"></div>
+            </div>
+        </div>
+                <!--<div class="login-frame-box">-->
+            <!--<iframe src="https://www.codeaha.com/login" allowTransparency="true" frameborder="0"></iframe>-->
+        <!--</div>-->
+                <div class="login-tip">
+            <h4 class="login-tip-title">登录提示</h4>
+            <div class="login-tip-content">
+                <p>是否保存游戏进度到账号？</p>
+                <div>
+                    <button id="isLoginOn" onclick="window.location.href = 'https://www.ahacode.com/?from=login&redirectUrl=https%3A%2F%2Fwww.ahacode.com%2Fplay%2Flv-4.html'">好的</button>
+                    <p></p>
+                    <br/>
+                    <br/>
+                    <a href="javascript:;" id="notLoginBut" style="font-size: 12px;">不，谢谢</a>
+                </div>
+            </div>
+        </div>
+        <div class="purchase-tip">
+            <div class="pay_page">
+                <h4 class="purchase-tip-title">
+                    购买完整游戏内容
+                    <i class="purchase-close iconfont icon-quxiao"></i>
+                </h4>
+                <div class="purchase-tip-content">
+                    <form action="/pay/" id="payGameForm" method="post" target="_blank" >
+                        <div class="hidden">
+                            <input type="text" name="type" value="啊哈大冒险"/>
+                            <input type="text" name="product_id" value="1"/>
+                            <input type="text" name="product_number" value="1"/>
+                            <input type="text" name="user_id" value=""/>
+                        </div>
+                        <p class="mbn text-center">免费试玩关卡结束啦</p>
+                        
+                        <p class="mbw">
+                            你将掌握python/C++语言更多知识，包括选择执行、循环、变量、函数、算法等，学完后你就掌握了python/C++最常用的语句，能够制作一些小游戏了。
+                        </p>
+                        <div class="text-center">
+                            <div class="purchase-pay-box mbw">
+                                <div class="pull-left">
+                                    限时5折
+                                </div>
+                                <div class="pull-right" id="payGameMoney">
+                                    <div class="left">-50%</div>
+                                    <div class="right">
+                                        <span>￥199</span> <br>
+                                        ￥99.5
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" id="buyGameNow"><i class="iconfont icon-zhifubao"></i>支付宝购买</button>
+                            <p class="duihuan"><a href="javascript:void(0);">我有兑换码</a> </p>
+                        </div>
+                    </form>
+                    
+                </div>
+                <div class="purchase-paybox hidden">
+                    <div class="purchase-paybox-qrcode">
+                        <div class="purchase-paybox-qrcode-wx pull-left">
+                            <img src="public/views/default/images/webapp/qr-wx.png" alt="">
+                        </div>
+                        <div class="purchase-paybox-qrcode-alipy pull-right">
+                            <img src="public/views/default/images/webapp/qr-alipay.png" alt="">
+                        </div>
+                    </div>
+                    <div class="purchase-paybox-totalMoney text-center">
+                        支付总额：<span>18</span>元
+                    </div>
+                </div>
+            </div>
+            <div class="code_page">
+                <h4 class="purchase-tip-title">
+                    <b class="purchase-back iconfont icon-fanhui"></b>
+                        解锁全部关卡
+                    <i class="purchase-close iconfont icon-quxiao"></i>
+                </h4>
+                <div class="purchase-tip-content">
+                    <div class="code_title">输入兑换码解锁全部关卡</div>
+                    <div class="code_input">
+                        <input class="input-token" id="code_passwd"/>
+                        <span class="feedback" style="display:none;">兑换码错误</span>
+                    </div>
+                    <div class="code_sure">
+                        <input class="submit-btn" type="button" value="确定" id="redeemGameNow"/>
+                    </div>
+                    
+                </div>
+                </div>
+            </div>
+            <div class="purchase-pay-success hidden text-center">
+                <div class="purchase-pay-success-imgbox">
+                    <img src="public/views/default/images/webapp/success.png" alt="">
+                    <p>恭喜你支付成功</p>
+                </div>
+                <button class="purchase-close">知道了</button>
+            </div>
+        </div>
+    </div>
+</div><script type="text/javascript">
+function aha_set_params() {
+    var PARAMS = AHA_VAR["PARAMS"];
+    PARAMS["aha_lv_id"] = aha_lv_id;
+    PARAMS["aha_lv_debug"] = aha_lv_debug;
+    PARAMS["aha_lang"] = aha_lang;
+    PARAMS["aha_app"] = aha_app;
+    PARAMS["aha_develop"] = aha_develop;
+    PARAMS["aha_unique_id"] = aha_lv_uniqueid;
+
+    PARAMS["aha_share_seq"] = aha_share_seq;
+    PARAMS["aha_share_count"] = aha_share_count;
+    PARAMS["aha_share_status"] = aha_share_status;
+    PARAMS["aha_share_random"] = aha_share_random;
+}
+</script>
+
+
+<script src="res/loading30.js" type="text/javascript"></script>
+<script src="game.min.js?v=ice-20261223-3" type="text/javascript"></script>
+
+<!--<script src="publish/html5/game.min.js" type="text/javascript"></script>-->
+<script src="public/views/default/js/aether/lodash.min.js" type="text/javascript"></script>
+<script src="public/views/default/js/aether/aether.min.js" type="text/javascript"></script>
+<script src="public/views/default/js/esper/esper.min.js" type="text/javascript"></script>
+<script src="public/views/default/js/c_parser/c_parser.es5.min.js" type="text/javascript"></script>
+<script src="public/views/default/js/js-beautify/1.7.5/beautify.min.js" type="text/javascript"></script>
+
+<script src="public/views/default/js/plugins/tips/mTips.js" type="text/javascript"></script>
+<!--<script src="public/views/default/js/play/ace_default.js" type="text/javascript"></script>-->
+
+<!--<script type="text/javascript">-->
+<!--var GUIDE_RIGHT_CONFIG = AHA_VAR["GUIDE_RIGHT_CONFIG"];-->
+<!--var GLOBAL = AHA_VAR["GLOBAL"];-->
+<!--var SYS = AHA_VAR["SYS"];-->
+<!--var EventCustom = AHA_VAR["cc.EventCustom"];-->
+<!--var eventManager = AHA_VAR["eventManager"];-->
+<!--</script>-->
+
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        var from = document.referrer;
+        var to = window.location.href;
+        if (from === '') {
+            from = to;
+        }
+        var data = {
+            'from': from,
+            'to': to
+        };
+        aha_exec('updateTongji', data);
+    });
+</script>
+<footer>
+
+</footer>
+</body>
+</html>
